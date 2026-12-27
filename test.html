@@ -120,7 +120,7 @@ button.sec:focus-visible { outline: 3px solid var(--fg); outline-offset: 2px; }
 <div class="wrap">
   <header class="top">
     <h1>封裝材料測驗</h1>
-    <p class="sub">共 40 題，單選。題目順序固定，選項順序每次隨機。預設按原題號出題，也可以按下方按鈕打亂題目順序。作答後送出，會顯示分數與每題的對錯。</p>
+    <p class="sub">共 25 題，單選。題目順序固定，選項順序每次隨機。預設按原題號出題，也可以按下方按鈕打亂題目順序。作答後送出，會顯示分數與每題的對錯。</p>
     <div class="tools" id="tools">
       <button class="sec" id="shuffleBtn" type="button">打亂題目順序</button>
       <button class="sec" id="orderBtn" type="button" hidden>恢復原順序</button>
@@ -128,7 +128,7 @@ button.sec:focus-visible { outline: 3px solid var(--fg); outline-offset: 2px; }
   </header>
 
   <div class="bar">
-    <div class="bar-row"><span id="progText">已作答 0 / 40</span><span id="modeText">作答中</span></div>
+    <div class="bar-row"><span id="progText">已作答 0 / 25</span><span id="modeText">作答中</span></div>
     <div class="track"><div class="fill" id="fill"></div></div>
   </div>
 
@@ -150,46 +150,31 @@ button.sec:focus-visible { outline: 3px solid var(--fg); outline-offset: 2px; }
 <script>
 // [題目, [選項 A..E], 正確答案索引]
 var Q = [
-["下列何者最適合描述材料的「熱膨脹係數」CTE？",["材料吸收水分的能力","材料隨溫度變化而產生尺寸變化的程度","材料抵抗電流的能力","材料的硬度","材料的介電損耗"],1],
-["下列哪一種材料的 CTE (Coefficient of Thermal Expansion) 通常最接近矽晶圓？",["有機樹脂","EMC","Silicon","銅","錫"],2],
-["Tg (Glass Transition Temperature) 主要代表材料的什麼特性？",["玻璃轉移溫度","熔點","沸點","分解溫度","結晶溫度"],0],
-["在半導體封裝中，提高材料的熱導率 (Thermal Conductivity) 通常可以帶來什麼好處？",["增加吸水率","降低散熱能力","提高熱阻","改善熱傳導與散熱","增加介電損耗"],3],
-["下列哪一種材料通常具有較高的熱導率 (Thermal Conductivity)？",["空氣","Epoxy Resin","Silicone","Copper","有機膠材"],3],
-["當 Silicon 與 Organic Substrate 的 CTE (Coefficient of Thermal Expansion) 差異很大時，最可能造成哪一種問題？",["電阻完全消失","Thermal Stress 增加","Dk 變成零","熔點下降為室溫","材料自動結晶"],1],
-["下列何者最適合用來量測高分子材料的 Tg (Glass Transition Temperature) 與黏彈性？",["DMA (Dynamic Mechanical Analysis)","X-ray","SEM","四點探針","光學顯微鏡"],0],
-["TMA (Thermomechanical Analysis) 在封裝材料分析中最常用來量測：",["電阻率","Df","CTE (Coefficient of Thermal Expansion)","離子濃度","表面粗糙度"],2],
-["DSC (Differential Scanning Calorimetry) 最適合用來分析下列哪一項？",["材料的熱轉變","表面形貌","電阻率","線徑","焊點高度"],0],
-["如果 TIM (Thermal Interface Material) 的熱阻過高，最可能造成：",["材料吸水率降低","焊點熔點提高","Junction Temperature 降低","Junction Temperature 升高","電阻變成零"],3],
-["Young's Modulus 主要代表材料的：",["導電能力","熱傳導能力","剛性","吸水能力","介電能力"],2],
-["在 Underfill 中，Modulus 過高可能造成：",["完全沒有應力","封裝內部應力增加","CTE 一定變成零","熱導率一定下降到零","材料一定不會裂"],1],
-["封裝材料的 Adhesion Strength 主要反映：",["材料界面之間的黏著能力","材料的熔點","材料的電阻","材料的 Dk","材料的熱導率"],0],
-["封裝材料的界面 Adhesion 不良，最容易造成：",["CTE 消失","電阻變成零","熔點增加","Delamination","Dk 固定不變"],3],
-["Die Shear Test 主要用來評估：",["Die 與黏著材料之間的結合強度","材料的 Dk","材料的吸水率","材料的熔點","材料的熱阻"],0],
-["Wire Pull Test 主要用來評估：",["Wire Bond 強度","EMC 熱導率","Substrate CTE","TIM 熱阻","PI 的 Df"],0],
-["Ball Shear Test 主要評估：",["EMC 的吸水率","Wire Bond Ball 與 Pad 的接合強度","TIM 的熱阻","Substrate 的 Dk","Resin 的 Tg"],1],
-["若封裝材料的 Cure Shrinkage 過大，可能造成：",["材料不再固化","電阻完全消失","封裝應力增加","熱導率一定增加","吸水率一定下降"],2],
-["下列何者最可能造成封裝界面 Delamination？",["適當的 Cure","良好的 Adhesion","低吸水率","CTE Mismatch 與界面黏著力不足","良好的材料相容性"],3],
-["Nanoindentation 常用來量測：",["材料局部硬度與模數","材料吸水率","材料離子濃度","材料 Df","材料熔點"],0],
-["封裝材料特性 Dk 是指：",["Thermal Conductivity","Dielectric Constant","Diffusion Coefficient","Density","Dielectric Crack"],1],
-["封裝材料特性 Df (Dissipation Factor) 主要代表：",["介電損耗","熱膨脹","材料硬度","吸水率","熱阻"],0],
-["對高速 SerDes / RF 封裝而言，下列哪一項通常需要特別關注？",["顏色","氣味","Dk / Df","材料重量","包裝尺寸"],2],
-["封裝材料中的 Ionic Contamination 主要可能造成：",["熱導率一定增加","CTE 一定下降","材料硬度增加","金屬腐蝕與漏電","Tg 一定提高"],3],
-["封裝材料特性 Ion Chromatography (IC) 常用於分析：",["離子污染","材料硬度","CTE","Tg","熱阻"],0],
-["若封裝材料的 Df (Dissipation Factor) 過高，在高速訊號應用中可能造成：",["Signal Loss 增加","CTE 變成零","機械強度一定增加","熱阻一定下降","吸水率一定降低"],0],
-["封裝材料特性 Volume Resistivity 主要反映材料的：",["熱膨脹特性","絕緣／導電特性","黏著特性","流動特性","固化特性"],1],
-["下列哪一項最可能造成封裝中的 Electrical Leakage？",["適當的絕緣材料","低吸水率","離子污染與水氣","高介電強度","良好清潔度"],2],
-["封裝材料的 Moisture Absorption 是指：",["材料硬度","材料導電能力","材料放出熱量的能力","材料吸收水氣的能力","材料抗拉強度"],3],
-["封裝材料特性 MSL (Moisture Sensitivity Level) 主要與哪一種環境因素有關？",["振動","聲音","紫外線","磁場","水氣"],4],
-["封裝材料特性「Popcorn Effect」通常與下列何者最相關？",["Low Dk","Moisture + Reflow","High Thermal Conductivity","Low CTE","High Hardness"],1],
-["封裝材料特性 HAST 主要用來加速評估：",["高溫高濕可靠度","機械拉伸強度","Dk","材料硬度","銲錫熔點"],0],
-["封裝材料特性 THB 測試中的 H 通常代表：",["Hardness","Heat Sink","Humidity","High Current","Hydrogen"],2],
-["封裝材料特性，下列哪一種環境最容易加速金屬腐蝕？",["乾燥低溫","真空環境","低濕度惰性氣","高溫高濕＋離子污染","純氮環境"],3],
-["封裝材料特性，TGA (Thermogravimetric Analysis) 最適合用來分析：",["材料熱失重與分解行為","Bond Strength","Dk","CTE","線徑"],0],
-["若封裝材料具有較高的吸水率，最可能對哪項可靠度造成不利影響？",["Wire Diameter","MSL / Reflow","Copper Conductivity","Die Size","Bump Pitch"],1],
-["封裝材料特性，Underfill 的 Viscosity 太高，最可能造成：",["流動與填充困難","電阻變成零","Tg 消失","材料不會固化","TE 一定下降"],0],
-["封裝材料特性，Rheometer 主要用於量測材料的：",["電阻率","離子濃度","流變／黏度特性","CTE","Dk"],2],
-["封裝材料特性，EMC 的 Flowability 不佳可能造成：",["Dk 變成零","熱導率無限大","Mold Filling 不完整","Tg 自動升高","電阻消失"],2],
-["封裝材料 Cure 不完全可能造成：",["長期可靠度下降","材料一定更硬","吸水率一定下降","CTE 一定變小","電阻一定降低"],0]
+["封裝材料特性，FTIR (Fourier Transform Infrared Spectroscopy) 在封裝材料分析中常用於：",["化學結構與官能基分析","熱阻量測","Bond Strength","CTE 量測","Die Shear"],0],
+["封裝材料特性，若 DAF (Die Attach Film) 厚度不均勻，可能造成：",["Wire 強度一定提高","Die Attach 應力及熱傳導差異","材料完全不吸水","Dk 一定變成零","CTE 消失"],1],
+["封裝材料特性，Temperature Cycling Test 主要考驗：",["純度以外的所有特性","光學透明度","熱機械疲勞","材料顏色","材料氣味"],2],
+["封裝材料特性，Warpage 最主要與下列哪一組因素有關？",["顏色與表面光澤","氣味與密度","電阻率而已","CTE、Modulus、材料厚度與結構","Dk、Df 而已"],3],
+["封裝材料特性，SAM / C-SAM (Scanning Acoustic Microscopy / Confocal Scanning Acoustic Microscopy) 最常用來檢查：",["Delamination / Void","Dk / Df","電阻率","Tg","熔點"],0],
+["封裝材料特性，X-ray / CT (Computed Tomography) 在封裝分析中最適合觀察：",["Void、Bump、焊點與內部結構","Tg","Df","CTE","吸水率"],0],
+["封裝材料特性，如果封裝經 Temperature Cycling 後出現 Interface Delamination，最應優先調查：",["材料氣味","Label 設計","CTE Mismatch 與 Adhesion","包裝重量","材料顏色"],2],
+["封裝材料特性，若封裝經 MSL + Reflow 後發現 Crack，優先需要確認：",["Dk 是否為零","Moisture Absorption 與 Delamination","Copper 密度","材料透明度","Wire 顏色"],1],
+["下列哪一項最能代表「材料特性與封裝可靠度」之間的典型關係？",["氣味 → Thermal Conductivity","重量 → Tg","Dk → 材料一定不會裂","CTE Mismatch → Stress → Crack / Delamination","顏色 → CTE"],3],
+["下列哪一項最完整地描述半導體封裝材料選擇的核心概念？",["只要材料強度最高即可","只要熱導率最高即可","只要 CTE 最低即可","必須綜合考量熱、機械、電氣、化學、製程與可靠度","只要材料價格最低即可"],3],
+["封裝材料特性中，下列何者最可能造成封裝界面 Delamination？",["封裝晶片型號太長","CTE mismatch、殘留應力與黏著力不足","封裝光源太亮","空氣密度太低","材料顏色太深"],1],
+["封裝材料特性中，Temperature Cycling Test 的主要目的為：",["評估產品承受溫度反覆變化的能力","測量材料顏色","測量光學解析度","測量晶片速度","增加產品水氣"],0],
+["封裝材料特性中，HAST (Highly Accelerated Stress Test) 主要用來加速評估：",["材料光學性能","材料晶片尺寸","高溫高濕環境下的可靠度","材料金屬重量","材料顏色"],2],
+["封裝材料特性中，MSL (Moisture Sensitivity Level) 主要與何者有關？",["Cu 的導電率","晶片的運算速度","元件的光學透明度","元件對濕氣及回焊製程的敏感程度","材料的顏色/金屬重量"],3],
+["封裝材料特性中，若封裝經過多次 Thermal Cycling 後，在 Chip / Underfill 界面發現裂縫，最合理的失效原因為：",["材料的光學折射率改變","CTE mismatch 所造成的熱機械疲勞","材料的晶片顏色變化","材料的電子速度降低","材料密度增加"],1],
+["封裝材料的 Cure Profile 主要是控制：",["溫度與時間等固化條件","材料金屬原子種類","材料電子數量","材料PCB 重量","材料晶片顏色"],0],
+["封裝中不同材料之間，最容易發生何種問題？",["材料密度變成零","材料自動熔化","Interface Delamination","材料電子消失","材料光速增加"],2],
+["提升封裝材料 Adhesion 的方法可能包括：",["材料增加水氣","降低所有材料純度","材料增加 void","改善表面處理與界面化學","材料增加污染物"],3],
+["封裝材料特性，若界面產生 Void 最可能造成：",["應力集中與熱阻增加","材料一定更強","完全消除 CTE mismatch","材料電氣性能一定提升","材料吸水率變成零"],0],
+["封裝材料特性，Coupling Agent 在 Polymer/Filler Composite 中的主要功能是：",["材料增加 void","改善樹脂與 filler 間的界面結合","材料提高水氣滲透","使材料變成金屬","讓 filler 消失"],1],
+["封裝材料特性，Mold Compound 主要功能為：",["提高材料水氣滲透","保護晶片與封裝內部結構","使材料產生電流","取代 PCB材料","使材料晶片裸露"],1],
+["封裝材料特性，封裝製程中的 Void 通常會造成：",["材料特性電阻一定變成零","特性封裝強度一定增加","局部熱阻增加及機械可靠度下降","材料完全沒有應力","材料熱傳導特性一定變好"],2],
+["封裝材料特性，Reflow 製程主要與下列何者有關？",["焊料熔融與接合","材料 SEM 成像","化學鍍鎳以外的所有製程","材料晶圓曝光","材料晶片切割"],0],
+["封裝材料特性，Reflow 前進行烘烤 (Baking) 的重要目的之一為：",["使材料 Si 熔化","使材料 Cu 熔化","使材料產生離子污染","去除材料中的部分水氣","增加所有材料的吸水率"],3],
+["封裝材料特性，Mold Compound 的流動性主要與下列何者有關？",["封裝材料電子自旋","封裝材料光的波長","封裝黏度與溫度","封裝材料磁性","封裝材料顏色"],2]
 ];
 var L = "ABCDE";
 var ans = new Array(Q.length).fill(-1);
